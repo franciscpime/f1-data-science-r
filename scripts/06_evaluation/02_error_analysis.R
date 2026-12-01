@@ -232,6 +232,68 @@ errors_by_result_group <- prediction_errors |>
         .groups = "drop"
     )
 
+
+top_error_races <- errors_by_race |>
+    filter(Year == 2025, Model == "Recent Points LR") |>
+    arrange(desc(MAE)) |>
+    head(3) |>
+    pull(Race)
+
+
+top_races_errors_by_status <- prediction_errors |>
+    filter(
+        Year == 2025, 
+        Model == "Recent Points LR",
+        Race %in% top_error_races
+    ) |>
+    group_by(Race, Status) |>
+    summarise(
+        Count = n(),
+        MAE = mean(Absolute_Error),
+        Mean_Error = mean(Error),
+        .groups = "drop"
+    ) |>
+    arrange(Race, desc(MAE))
+
+
+top_race_error_contribution <- top_races_errors_by_status |>
+    mutate(Total_Absolute_Error = Count * MAE) |>
+    group_by(Race) |>
+    mutate(
+        Error_Contribution = (Total_Absolute_Error/sum(Total_Absolute_Error)) * 100,
+        Observation_Share = (Count / sum(Count)) * 100,
+        Contribution_Ratio = Error_Contribution / Observation_Share
+    ) |>
+    ungroup() |>
+    arrange(Race, desc(Error_Contribution))
+
+
+top_races_completed_outliers <- prediction_errors |>
+    filter(
+        Year == 2025,
+        Model == "Recent Points LR",
+        Race %in% top_error_races,
+        Status %in% c("Finished", "Lapped")
+    ) |>
+    group_by(Race) |>
+    slice_max(
+        order_by = Absolute_Error,
+        n = 5,
+        with_ties = FALSE
+    ) |>
+    ungroup() |>
+    select(
+        Race, 
+        Driver, 
+        Team, 
+        Status, 
+        Grid, 
+        Actual, 
+        Predicted, 
+        Error, 
+        Absolute_Error
+    )
+
 write_csv(
     errors_by_status,
     "../../results/errors_by_status.csv"
@@ -271,5 +333,9 @@ save(
     prediction_outliers,
     errors_by_team,
     errors_by_result_group,
+    top_error_races,
+    top_races_errors_by_status,
+    top_race_error_contribution,
+    top_races_completed_outliers,
     file = "../../data/processed/error_summaries.RData"
 )
