@@ -2,23 +2,36 @@ library(tidyverse)
 
 load("../../data/processed/f1_data.RData")
 
-f1_data$round <- as.integer(f1_data$round)
-f1_data$position <- as.integer(f1_data$position)
-f1_data$points <- as.integer(f1_data$points)
-f1_data$grid <- as.integer(f1_data$grid)
-f1_data$laps <- as.integer(f1_data$laps)
+# Convert race result variables to integer format
+f1_data <- f1_data |>
+    mutate(
+        across(
+            c(round, position, points, grid, laps),
+            as.integer
+        )
+    )
 
-# Calculate the correlation between starting and finishing positions for each season
-# Values go from -1 to 1:
-#   >> -1: the driver ended up in a completely different position from where it started
-#   >> 1: the driver ended up in a position close to or the same as where it started 
+# Calculate Pearson's correlation between starting and finishing
+# positions for each season.
+# Correlation coefficients range from -1 to 1:
+#   -1: perfect negative linear relationship
+#    0: no linear relationship
+#    1: perfect positive linear relationship
+# A positive correlation indicates that drivers starting closer
+# to the front tend to finish closer to the front.
 correlation_by_season <- f1_data |>
     group_by(season) |>
     summarise(correlation = cor(grid, position)) |>
     mutate(
         meaning = case_when(
-            correlation >= 0 & correlation < 0.6 ~ "Moderately positive",
-            correlation >= 0.6 ~ "Strongly positive"
+            is.na(correlation) ~ "Undefined",
+            correlation <= -0.6 ~ "Strongly negative",
+            correlation <= -0.3 ~ "Moderately negative",
+            correlation < 0 ~ "Weakly negative",
+            correlation == 0 ~ "No linear correlation",
+            correlation < 0.3 ~ "Weakly positive",
+            correlation < 0.6 ~ "Moderately positive",
+            TRUE ~ "Strongly positive"
         )
     )
 
@@ -38,7 +51,7 @@ position_distribution <- ggplot(
         color = "white"
     ) +
     scale_x_continuous(breaks = 1:20) +
-    scale_y_continuous(breaks = seq(0, 120, by=5)) +
+    scale_y_continuous(breaks = seq(0, 120, by = 5)) +
     labs(
         title = "Distribution of Finishing Positions",
         x = "Finishing Position",
@@ -67,8 +80,11 @@ grid_vs_position <- ggplot(
     aes(x = grid, y = position)
 ) +
     geom_jitter(
-        width = 0.2,
-        height = 0.2,
+        position = position_jitter(
+            width = 0.2,
+            height = 0.2,
+            seed = 42
+        ),
         alpha = 0.3
     ) +
     geom_smooth(
@@ -77,7 +93,7 @@ grid_vs_position <- ggplot(
         color = "red"
     ) +
     coord_cartesian(
-    xlim = c(0, 30)
+        xlim = c(0, 30)
     ) +
     labs(
         title = "Starting Grid vs Finishing Position",
@@ -88,7 +104,10 @@ grid_vs_position <- ggplot(
 
 ggsave(
     "../../plots/grid_vs_position.png",
-    grid_vs_position
+    grid_vs_position,
+    width = 10,
+    height = 5,
+    dpi = 300
 )
 
 # Examine the relationship between starting and finishing
@@ -105,14 +124,17 @@ grid_vs_position_season <- ggplot(f1_data, aes(x = grid, y = position)) +
 
 ggsave(
     "../../plots/grid_vs_position_season.png",
-    grid_vs_position_season
+    grid_vs_position_season,
+    width = 10,
+    height = 5,
+    dpi = 300
 )
 
 # Calculate average finishing position for each driver
 # The lower the average value, the better the driver's average position
 pilots_performance <- f1_data |>
     group_by(driver) |>
-    summarize(average = mean(position, na.rm = TRUE)) |>
+    summarise(average = mean(position, na.rm = TRUE)) |>
     arrange(average)
 
 write_csv(
@@ -123,7 +145,7 @@ write_csv(
 # Calculate average finishing position for each constructor
 teams_performance <- f1_data |>
     group_by(team) |>
-    summarize(average = mean(position, na.rm = TRUE)) |>
+    summarise(average = mean(position, na.rm = TRUE)) |>
     arrange(average)
 
 write_csv(
