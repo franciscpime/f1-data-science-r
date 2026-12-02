@@ -149,7 +149,7 @@ qq_with_notes_space <- linear_models_qq_2024_graph +
     plot_layout(widths = c(5, 1))
 
 ggsave(
-    "../../plots/residuals_qq_TEST.png",
+    "../../plots/linear_models_qq_2024_graph.png",
     plot = qq_with_notes_space,
     width = 20,
     height = 7,
