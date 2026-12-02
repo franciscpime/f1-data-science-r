@@ -56,16 +56,12 @@ log_recent_points_model <- lm(
     data = train_data
 )
 
-# Generate predictions using the original models
-# and the training set mean as a baseline
+# Generate the training-based baseline for the final test dataset
 test_data <- test_data |>
     mutate(
-        predicted_position = predict(model, newdata = test_data),
-        tree_prediction = predict(tree_model, newdata = test_data),
-        baseline_prediction = baseline_position,
-        improved_prediction = predict(improved_model, newdata = test_data),
-        recent_prediction = predict(recent_model, newdata = test_data)
-    )
+        baseline_prediction = baseline_position
+    )cent_prediction = predict(recent_model, newdata = test_data)
+
 
 # Generate predictions from all seven models
 # and the baseline for model comparison
@@ -100,7 +96,7 @@ validation_predictions <- validation_data |>
     select(ends_with("_prediction"), predicted_position)
 
 test_predictions <- test_data |>
-    select(ends_with("_prediction"), predicted_position)
+    select(baseline_prediction)
 
 # Validate model predictions
 stopifnot(
