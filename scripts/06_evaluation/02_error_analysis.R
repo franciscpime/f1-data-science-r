@@ -294,6 +294,35 @@ top_races_completed_outliers <- prediction_errors |>
         Absolute_Error
     )
 
+
+errors_by_grid_group_and_result <- prediction_errors |>
+    mutate(Result_Group = case_when(
+        Status %in% c("Finished", "Lapped") ~ "Completed",
+        Status %in% c("Retired", "Disqualified") ~ "Not completed",
+        Status == "Did not start" ~ "Did not start"
+    )) |>
+    filter(
+        Year == 2025,
+        Model == "Recent Points LR"
+    ) |>
+    group_by(Grid_Group, Result_Group) |>
+    summarise(
+        Count = n(),
+        MAE = mean(Absolute_Error),
+        Mean_Error = mean(Error)
+    ) |>
+    arrange(Grid_Group, desc(MAE))
+
+
+grid_group_result_distribution <- errors_by_grid_group_and_result |>
+    group_by(Grid_Group) |>
+    mutate(
+        Observation_Share = (Count / sum(Count)) * 100,
+        Total_Absolute_Error = Count * MAE,
+        Error_Contrbution = (Total_Absolute_Error/sum(Total_Absolute_Error)) * 100
+    ) |>
+    ungroup()
+
 write_csv(
     errors_by_status,
     "../../results/errors_by_status.csv"
@@ -337,5 +366,6 @@ save(
     top_races_errors_by_status,
     top_race_error_contribution,
     top_races_completed_outliers,
+    errors_by_grid_group_and_result,
     file = "../../data/processed/error_summaries.RData"
 )

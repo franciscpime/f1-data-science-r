@@ -7,8 +7,8 @@ load("../../data/processed/random_forest_results.RData")
 #################################################################
 
 model_performance <- tibble(
-    Year = c(rep(2024L, 9), rep(2025L, 2)),
-    Dataset = c(rep("Validation", 9), rep("Test", 2)),
+    Year = c(rep(2024L, 9), rep(2025L, 3)),
+    Dataset = c(rep("Validation", 9), rep("Test", 3)),
     Model = c(
         "Baseline",
         "Original LR",
@@ -20,7 +20,8 @@ model_performance <- tibble(
         "Log Recent Points LR",
         "Random Forest",
         "Recent Points LR",
-        "Random Forest"
+        "Random Forest",
+        "Baseline"
     ),
     MAE = c(
         baseline_mae,
@@ -33,7 +34,8 @@ model_performance <- tibble(
         log_recent_points_LR_mae,
         random_forest_mae,
         recent_points_LR_mae_2025,
-        random_forest_test_mae
+        random_forest_test_mae,
+        baseline_mae_2025
     ),
     RMSE = c(
         baseline_rmse,
@@ -46,9 +48,15 @@ model_performance <- tibble(
         log_recent_points_LR_rmse,
         random_forest_rmse,
         recent_points_LR_rmse_2025,
-        random_forest_test_rmse
+        random_forest_test_rmse,
+        baseline_rmse_2025
     )
-) |> arrange(Year, MAE)
+) |> group_by(Year) |>
+    mutate(
+        MAE_Improvement = ((MAE[Model == "Baseline"] - MAE)/MAE[Model == "Baseline"]) * 100
+    ) |>
+    ungroup() |>
+    arrange(Year, MAE)
 
 write_csv(
     model_performance,

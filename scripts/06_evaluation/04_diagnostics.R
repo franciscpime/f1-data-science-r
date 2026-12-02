@@ -340,3 +340,32 @@ ggsave(
     "../../plots/errors_by_race_graph.png",
     plot = errors_by_race_graph
 )
+
+final_model_performance_graph <- model_performance |>
+    filter(Year == 2025) |>
+    pivot_longer(
+        cols = c(MAE, RMSE),
+        names_to = "Metric",
+        values_to = "Value"
+    ) |>
+    ggplot(
+        aes(
+            x = Model,
+            y = Value,
+            fill = Metric
+        )
+    ) +
+    geom_col(position = "dodge") +
+    labs(
+        title = "Final Model Performance",
+        subtitle = "2025 Test Dataset",
+        x = "Model",
+        y = "Prediction Error (Positions)",
+        fill = "Metric"
+    ) +
+    theme_minimal()
+
+ggsave(
+    "../../plots/final_model_performance_graph.png",
+    final_model_performance_graph
+)

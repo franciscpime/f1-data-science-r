@@ -62,6 +62,11 @@ recent_points_LR_mae_2025 <- calculate_mae(
         recent_points_test_prediction
     )
 
+baseline_mae_2025 <- calculate_mae(
+    test_data$position,
+    test_data$baseline_prediction
+)
+
 mae_improvement <- (
     (baseline_mae - linear_regression_mae) / baseline_mae
 ) * 100
@@ -119,3 +124,8 @@ recent_points_LR_rmse_2025 <- calculate_rmse(
         test_data$position, 
         recent_points_test_prediction
     )
+
+baseline_rmse_2025 <- calculate_rmse(
+    test_data$position,
+    test_data$baseline_prediction
+)
