@@ -1,0 +1,11 @@
+# R session files
+.RData
+.Rhistory
+.Rproj.user/
+
+# macOS system files
+.DS_Store
+
+# Python cache
+.pytest_cache/
+__pycache__/
