@@ -1,3 +1,25 @@
+# Create a standardised prediction table for a model
+build_prediction_table <- function(data, predicted, year, dataset, model) {
+    stopifnot(
+        length(predicted) == nrow(data),
+        all(is.finite(predicted))
+    )
+
+    data |>
+        transmute(
+            Year = year,
+            Dataset = dataset,
+            Model = model,
+            Driver = driver,
+            Race = raceName,
+            Grid = grid,
+            Team = team,
+            Status = status,
+            Actual = position,
+            Predicted = predicted
+        )
+}
+
 #####################################################################
 #                     PREDICTION ERROR ANALYSIS                     #
 # Create a single table with prediction errors:                     #
@@ -13,71 +35,31 @@
 #####################################################################
 
 prediction_errors <- bind_rows(
-    validation_data |>
-        transmute(
-            Year = 2024L,
-            Dataset = "Validation",
-            Model = "Original LR",
-            Driver = driver,
-            Race = raceName,
-            Grid = grid,
-            Team = team,
-            Status = status,
-            Actual = position,
-            Predicted = predicted_position
-        ),
-    validation_data |>
-        transmute(
-            Year = 2024L,
-            Dataset = "Validation",
-            Model = "Improved LR",
-            Driver = driver,
-            Race = raceName,
-            Grid = grid,
-            Team = team,
-            Status = status,
-            Actual = position,
-            Predicted = improved_prediction
-        ),
-    validation_data |>
-        transmute(
-            Year = 2024L,
-            Dataset = "Validation",
-            Model = "Recent Points LR",
-            Driver = driver,
-            Race = raceName,
-            Grid = grid,
-            Team = team,
-            Status = status,
-            Actual = position,
-            Predicted = recent_points_prediction
-        ),
-    test_data |>
-        transmute(
-            Year = 2025L,
-            Dataset = "Test",
-            Model = "Recent Points LR",
-            Driver = driver,
-            Race = raceName,
-            Grid = grid,
-            Team = team,
-            Status = status,
-            Actual = position,
-            Predicted = recent_points_test_prediction
-        ),
-    test_data |>
-        transmute(
-            Year = 2025L,
-            Dataset = "Test",
-            Model = "Random Forest",
-            Driver = driver,
-            Race = raceName,
-            Grid = grid,
-            Team = team,
-            Status = status,
-            Actual = position,
-            Predicted = random_forest_test_prediction
-        )
+    build_prediction_table(
+        validation_data,
+        validation_data$predicted_position,
+        2024L, "Validation", "Original LR"
+    ),
+    build_prediction_table(
+        validation_data,
+        validation_data$improved_prediction,
+        2024L, "Validation", "Improved LR"
+    ),
+    build_prediction_table(
+        validation_data,
+        validation_data$recent_points_prediction,
+        2024L, "Validation", "Recent Points LR"
+    ),
+    build_prediction_table(
+        test_data,
+        recent_points_test_prediction,
+        2025L, "Test", "Recent Points LR"
+    ),
+    build_prediction_table(
+        test_data,
+        random_forest_test_prediction,
+        2025L, "Test", "Random Forest"
+    )
 ) |>
     mutate(
         Error = Actual - Predicted,
@@ -88,10 +70,23 @@ prediction_errors <- bind_rows(
         #   >> 1-5: front of the grid
         #   >> 6-10 and 11-15: middle positions
         #   >> 16+: back of the grid
-        Grid_Group = cut(
-            Grid,
-            breaks = c(-Inf, 5, 10, 15, Inf),
-            labels = c("1-5", "6-10", "11-15", "16+")
+        Grid_Group = case_when(
+            Grid == 0 ~ "Grid 0",
+            Grid >= 1 & Grid <= 5 ~ "1-5",
+            Grid >= 6 & Grid <= 10 ~ "6-10",
+            Grid >= 11 & Grid <= 15 ~ "11-15",
+            Grid >= 16 ~ "16+",
+            TRUE ~ NA_character_
+        ),
+        Grid_Group = factor(
+            Grid_Group,
+            levels = c("Grid 0", "1-5", "6-10", "11-15", "16+")
+        ),
+        Result_Group = case_when(
+            Status %in% c("Finished", "Lapped") ~ "Completed",
+            Status %in% c("Retired", "Disqualified") ~ "Not completed",
+            Status == "Did not start" ~ "Did not start",
+            TRUE ~ "Unknown"
         )
     )
 
@@ -204,9 +199,9 @@ prediction_outliers <- prediction_errors |>
 
 
 #################################################################
-#                     ERRORS BY TEAM                       #
-# Identifies the 10 biggest prediction mistakes for each model  #
-# and year, helping us understand unusual race results.         #
+#                       ERRORS BY TEAM                          #
+# Compares average prediction errors across constructors to     #
+# identify teams whose race results are harder to predict.      #
 #################################################################
 
 errors_by_team <- prediction_errors |>
@@ -220,17 +215,13 @@ errors_by_team <- prediction_errors |>
 
 
 errors_by_result_group <- prediction_errors |>
-    mutate(Group = case_when(
-        Status %in% c("Finished", "Lapped") ~ "Completed",
-        Status %in% c("Retired", "Disqualified") ~ "Not completed",
-        Status == "Did not start" ~ "Did not start"
-    )) |>
-    group_by(Year, Model, Group) |>
+    group_by(Year, Model, Result_Group) |>
     summarise(
         Count = n(),
         MAE = mean(Absolute_Error),
         .groups = "drop"
-    )
+    ) |>
+    rename(Group = Result_Group)
 
 
 top_error_races <- errors_by_race |>
@@ -296,11 +287,6 @@ top_races_completed_outliers <- prediction_errors |>
 
 
 errors_by_grid_group_and_result <- prediction_errors |>
-    mutate(Result_Group = case_when(
-        Status %in% c("Finished", "Lapped") ~ "Completed",
-        Status %in% c("Retired", "Disqualified") ~ "Not completed",
-        Status == "Did not start" ~ "Did not start"
-    )) |>
     filter(
         Year == 2025,
         Model == "Recent Points LR"
@@ -309,7 +295,8 @@ errors_by_grid_group_and_result <- prediction_errors |>
     summarise(
         Count = n(),
         MAE = mean(Absolute_Error),
-        Mean_Error = mean(Error)
+        Mean_Error = mean(Error),
+        .groups = "drop"
     ) |>
     arrange(Grid_Group, desc(MAE))
 
@@ -319,7 +306,7 @@ grid_group_result_distribution <- errors_by_grid_group_and_result |>
     mutate(
         Observation_Share = (Count / sum(Count)) * 100,
         Total_Absolute_Error = Count * MAE,
-        Error_Contrbution = (Total_Absolute_Error/sum(Total_Absolute_Error)) * 100
+        Error_Contribution = (Total_Absolute_Error/sum(Total_Absolute_Error)) * 100
     ) |>
     ungroup()
 
@@ -367,5 +354,6 @@ save(
     top_race_error_contribution,
     top_races_completed_outliers,
     errors_by_grid_group_and_result,
+    grid_group_result_distribution,
     file = "../../data/processed/error_summaries.RData"
 )

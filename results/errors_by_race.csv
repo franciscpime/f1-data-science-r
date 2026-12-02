@@ -1,73 +1,73 @@
 Year,Dataset,Model,Race,Count,MAE
 2024,Validation,Improved LR,Canadian Grand Prix,20,4.454754798350401
-2024,Validation,Improved LR,Australian Grand Prix,19,4.258067790121206
+2024,Validation,Improved LR,Australian Grand Prix,19,4.258067790121205
 2024,Validation,Improved LR,Austrian Grand Prix,20,3.7307851227366187
 2024,Validation,Improved LR,Azerbaijan Grand Prix,20,3.7201166651100532
 2024,Validation,Improved LR,British Grand Prix,20,3.6987979122139616
 2024,Validation,Improved LR,Abu Dhabi Grand Prix,19,3.6691636461012354
 2024,Validation,Improved LR,São Paulo Grand Prix,20,3.613508457733529
 2024,Validation,Improved LR,Qatar Grand Prix,20,3.4608913911031522
-2024,Validation,Improved LR,Mexico City Grand Prix,20,3.320554806275425
-2024,Validation,Improved LR,United States Grand Prix,19,2.9663448883783596
+2024,Validation,Improved LR,Mexico City Grand Prix,20,3.3205548062754247
+2024,Validation,Improved LR,United States Grand Prix,19,2.966344888378359
 2024,Validation,Improved LR,Monaco Grand Prix,20,2.8664541353717548
 2024,Validation,Improved LR,Las Vegas Grand Prix,20,2.6734204508473005
 2024,Validation,Improved LR,Miami Grand Prix,20,2.6489305658598714
 2024,Validation,Improved LR,Saudi Arabian Grand Prix,19,2.572094393877354
-2024,Validation,Improved LR,Belgian Grand Prix,20,2.5424414144860865
-2024,Validation,Improved LR,Chinese Grand Prix,20,2.445739862037586
-2024,Validation,Improved LR,Hungarian Grand Prix,20,2.380111088973405
+2024,Validation,Improved LR,Belgian Grand Prix,20,2.542441414486086
+2024,Validation,Improved LR,Chinese Grand Prix,20,2.4457398620375854
+2024,Validation,Improved LR,Hungarian Grand Prix,20,2.3801110889734045
 2024,Validation,Improved LR,Italian Grand Prix,19,2.302494793671463
-2024,Validation,Improved LR,Emilia Romagna Grand Prix,20,2.2712961767715196
-2024,Validation,Improved LR,Dutch Grand Prix,20,2.157438514447178
+2024,Validation,Improved LR,Emilia Romagna Grand Prix,20,2.27129617677152
+2024,Validation,Improved LR,Dutch Grand Prix,20,2.1574385144471777
 2024,Validation,Improved LR,Spanish Grand Prix,20,2.124304280570573
 2024,Validation,Improved LR,Singapore Grand Prix,20,2.010133970520183
-2024,Validation,Improved LR,Japanese Grand Prix,20,1.8940148976500688
+2024,Validation,Improved LR,Japanese Grand Prix,20,1.894014897650069
 2024,Validation,Original LR,Canadian Grand Prix,20,4.457908697392599
 2024,Validation,Original LR,Australian Grand Prix,19,4.258139734812289
 2024,Validation,Original LR,Austrian Grand Prix,20,3.7318171952033348
 2024,Validation,Original LR,Azerbaijan Grand Prix,20,3.722509367111571
 2024,Validation,Original LR,British Grand Prix,20,3.699643669403719
-2024,Validation,Original LR,Abu Dhabi Grand Prix,19,3.673201368385471
+2024,Validation,Original LR,Abu Dhabi Grand Prix,19,3.6732013683854707
 2024,Validation,Original LR,São Paulo Grand Prix,20,3.6175483271608955
 2024,Validation,Original LR,Qatar Grand Prix,20,3.4685177265499756
-2024,Validation,Original LR,Mexico City Grand Prix,20,3.3233126066042886
+2024,Validation,Original LR,Mexico City Grand Prix,20,3.323312606604289
 2024,Validation,Original LR,United States Grand Prix,19,2.9660528673957605
 2024,Validation,Original LR,Monaco Grand Prix,20,2.866127432017778
-2024,Validation,Original LR,Las Vegas Grand Prix,20,2.6691752880396833
-2024,Validation,Original LR,Miami Grand Prix,20,2.648918107540719
+2024,Validation,Original LR,Las Vegas Grand Prix,20,2.669175288039683
+2024,Validation,Original LR,Miami Grand Prix,20,2.6489181075407195
 2024,Validation,Original LR,Saudi Arabian Grand Prix,19,2.571942605497011
 2024,Validation,Original LR,Belgian Grand Prix,20,2.5457731951193106
-2024,Validation,Original LR,Chinese Grand Prix,20,2.445545960937713
+2024,Validation,Original LR,Chinese Grand Prix,20,2.4455459609377135
 2024,Validation,Original LR,Hungarian Grand Prix,20,2.376558193573047
 2024,Validation,Original LR,Italian Grand Prix,19,2.3033655335555676
-2024,Validation,Original LR,Emilia Romagna Grand Prix,20,2.270012324415542
+2024,Validation,Original LR,Emilia Romagna Grand Prix,20,2.2700123244155415
 2024,Validation,Original LR,Dutch Grand Prix,20,2.1594873496656564
-2024,Validation,Original LR,Spanish Grand Prix,20,2.127965505610823
+2024,Validation,Original LR,Spanish Grand Prix,20,2.1279655056108226
 2024,Validation,Original LR,Singapore Grand Prix,20,2.010225347013247
 2024,Validation,Original LR,Japanese Grand Prix,20,1.8938462781178047
 2024,Validation,Recent Points LR,Canadian Grand Prix,20,4.374063393574999
 2024,Validation,Recent Points LR,Australian Grand Prix,19,4.222078762300432
-2024,Validation,Recent Points LR,São Paulo Grand Prix,20,3.674217868747095
+2024,Validation,Recent Points LR,São Paulo Grand Prix,20,3.6742178687470943
 2024,Validation,Recent Points LR,Austrian Grand Prix,20,3.6590322736873766
 2024,Validation,Recent Points LR,British Grand Prix,20,3.63402904136208
 2024,Validation,Recent Points LR,Azerbaijan Grand Prix,20,3.595476152890103
-2024,Validation,Recent Points LR,Abu Dhabi Grand Prix,19,3.546755825066915
-2024,Validation,Recent Points LR,Qatar Grand Prix,20,3.441078455404499
+2024,Validation,Recent Points LR,Abu Dhabi Grand Prix,19,3.5467558250669144
+2024,Validation,Recent Points LR,Qatar Grand Prix,20,3.4410784554044986
 2024,Validation,Recent Points LR,Mexico City Grand Prix,20,3.2245040415623256
 2024,Validation,Recent Points LR,United States Grand Prix,19,2.9957925034823054
-2024,Validation,Recent Points LR,Monaco Grand Prix,20,2.802449053083337
-2024,Validation,Recent Points LR,Las Vegas Grand Prix,20,2.6902359502072333
+2024,Validation,Recent Points LR,Monaco Grand Prix,20,2.8024490530833375
+2024,Validation,Recent Points LR,Las Vegas Grand Prix,20,2.690235950207233
 2024,Validation,Recent Points LR,Miami Grand Prix,20,2.6412209412166563
-2024,Validation,Recent Points LR,Saudi Arabian Grand Prix,19,2.5771637162102845
-2024,Validation,Recent Points LR,Belgian Grand Prix,20,2.5500735476631577
+2024,Validation,Recent Points LR,Saudi Arabian Grand Prix,19,2.577163716210284
+2024,Validation,Recent Points LR,Belgian Grand Prix,20,2.5500735476631573
 2024,Validation,Recent Points LR,Chinese Grand Prix,20,2.450313074533198
 2024,Validation,Recent Points LR,Hungarian Grand Prix,20,2.3043237463293575
-2024,Validation,Recent Points LR,Italian Grand Prix,19,2.2187509219055106
-2024,Validation,Recent Points LR,Emilia Romagna Grand Prix,20,2.2071484010819393
+2024,Validation,Recent Points LR,Italian Grand Prix,19,2.218750921905511
+2024,Validation,Recent Points LR,Emilia Romagna Grand Prix,20,2.207148401081939
 2024,Validation,Recent Points LR,Dutch Grand Prix,20,2.1227038082906957
 2024,Validation,Recent Points LR,Spanish Grand Prix,20,2.107060270738133
-2024,Validation,Recent Points LR,Singapore Grand Prix,20,1.9702370412814714
-2024,Validation,Recent Points LR,Japanese Grand Prix,20,1.8766303525863028
+2024,Validation,Recent Points LR,Singapore Grand Prix,20,1.9702370412814711
+2024,Validation,Recent Points LR,Japanese Grand Prix,20,1.876630352586303
 2025,Test,Random Forest,Dutch Grand Prix,20,5.549248728528234
 2025,Test,Random Forest,Las Vegas Grand Prix,20,4.214711552320386
 2025,Test,Random Forest,British Grand Prix,20,4.064729862807038

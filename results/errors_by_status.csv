@@ -8,9 +8,9 @@ Year,Dataset,Model,Status,Count,MAE
 2024,Validation,Original LR,Retired,49,6.7921958989548665
 2024,Validation,Original LR,Did not start,3,6.190058245096453
 2024,Validation,Original LR,Finished,274,2.5517057184856244
-2024,Validation,Original LR,Lapped,127,2.1367656449231758
+2024,Validation,Original LR,Lapped,127,2.1367656449231762
 2024,Validation,Recent Points LR,Disqualified,2,9.607044806520785
-2024,Validation,Recent Points LR,Retired,49,6.783366323488812
+2024,Validation,Recent Points LR,Retired,49,6.783366323488811
 2024,Validation,Recent Points LR,Did not start,3,6.250564359355111
 2024,Validation,Recent Points LR,Finished,274,2.4960101627694797
 2024,Validation,Recent Points LR,Lapped,127,2.1093600314507603

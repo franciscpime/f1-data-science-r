@@ -4,8 +4,8 @@ Year,Dataset,Model,Driver,Count,MAE
 2024,Validation,Improved LR,Alexander Albon,23,3.505733153197533
 2024,Validation,Improved LR,Pierre Gasly,23,3.483053580253035
 2024,Validation,Improved LR,Yuki Tsunoda,23,3.2488788743602823
-2024,Validation,Improved LR,Sergio Pérez,23,3.2376847331077716
-2024,Validation,Improved LR,Charles Leclerc,23,3.2322635610861474
+2024,Validation,Improved LR,Sergio Pérez,23,3.237684733107772
+2024,Validation,Improved LR,Charles Leclerc,23,3.232263561086147
 2024,Validation,Improved LR,Lance Stroll,23,3.193840398128097
 2024,Validation,Improved LR,Lando Norris,23,3.058059292778913
 2024,Validation,Improved LR,Nico Hülkenberg,23,3.035191203598108
@@ -15,58 +15,58 @@ Year,Dataset,Model,Driver,Count,MAE
 2024,Validation,Improved LR,Esteban Ocon,22,2.7393788211690637
 2024,Validation,Improved LR,Kevin Magnussen,21,2.7111888502911112
 2024,Validation,Improved LR,Max Verstappen,23,2.6201837010913334
-2024,Validation,Improved LR,Franco Colapinto,8,2.612679268410241
+2024,Validation,Improved LR,Franco Colapinto,8,2.6126792684102416
 2024,Validation,Improved LR,Fernando Alonso,23,2.5849473779549323
 2024,Validation,Improved LR,Logan Sargeant,13,2.3347444618212347
 2024,Validation,Improved LR,Daniel Ricciardo,17,2.116117295875756
-2024,Validation,Improved LR,Guanyu Zhou,23,1.9934735318709695
-2024,Validation,Improved LR,Valtteri Bottas,23,1.9270952061771596
+2024,Validation,Improved LR,Guanyu Zhou,23,1.9934735318709698
+2024,Validation,Improved LR,Valtteri Bottas,23,1.92709520617716
 2024,Validation,Improved LR,Oliver Bearman,2,0.4567176964449118
 2024,Validation,Original LR,George Russell,23,4.029726805803208
 2024,Validation,Original LR,Lewis Hamilton,23,4.000828049337936
 2024,Validation,Original LR,Alexander Albon,23,3.5069330938063454
 2024,Validation,Original LR,Pierre Gasly,23,3.4849825789192126
 2024,Validation,Original LR,Yuki Tsunoda,23,3.253900090504177
-2024,Validation,Original LR,Sergio Pérez,23,3.2375830528827905
+2024,Validation,Original LR,Sergio Pérez,23,3.237583052882791
 2024,Validation,Original LR,Charles Leclerc,23,3.234934695226986
-2024,Validation,Original LR,Lance Stroll,23,3.1991128872795875
+2024,Validation,Original LR,Lance Stroll,23,3.199112887279588
 2024,Validation,Original LR,Lando Norris,23,3.055330705507766
 2024,Validation,Original LR,Nico Hülkenberg,23,3.0299575508404364
 2024,Validation,Original LR,Oscar Piastri,23,2.96157741369411
 2024,Validation,Original LR,Liam Lawson,5,2.776943837904769
 2024,Validation,Original LR,Carlos Sainz,22,2.744576708818576
-2024,Validation,Original LR,Esteban Ocon,22,2.7381914153361393
+2024,Validation,Original LR,Esteban Ocon,22,2.738191415336139
 2024,Validation,Original LR,Kevin Magnussen,21,2.710203986266398
 2024,Validation,Original LR,Max Verstappen,23,2.6212700403313325
 2024,Validation,Original LR,Franco Colapinto,8,2.6164513430970686
 2024,Validation,Original LR,Fernando Alonso,23,2.5824029703046025
 2024,Validation,Original LR,Logan Sargeant,13,2.333853389152165
 2024,Validation,Original LR,Daniel Ricciardo,17,2.1207299422547394
-2024,Validation,Original LR,Guanyu Zhou,23,1.9955937426764876
-2024,Validation,Original LR,Valtteri Bottas,23,1.9243270090924856
+2024,Validation,Original LR,Guanyu Zhou,23,1.9955937426764874
+2024,Validation,Original LR,Valtteri Bottas,23,1.9243270090924858
 2024,Validation,Original LR,Oliver Bearman,2,0.4552901377255836
 2024,Validation,Recent Points LR,George Russell,23,3.9230367937357036
-2024,Validation,Recent Points LR,Lewis Hamilton,23,3.662335942068544
-2024,Validation,Recent Points LR,Alexander Albon,23,3.5400310729341027
+2024,Validation,Recent Points LR,Lewis Hamilton,23,3.6623359420685446
+2024,Validation,Recent Points LR,Alexander Albon,23,3.5400310729341022
 2024,Validation,Recent Points LR,Pierre Gasly,23,3.475025734232609
 2024,Validation,Recent Points LR,Sergio Pérez,23,3.2790418106976222
 2024,Validation,Recent Points LR,Yuki Tsunoda,23,3.2324098483450734
 2024,Validation,Recent Points LR,Lance Stroll,23,3.191802543919291
 2024,Validation,Recent Points LR,Charles Leclerc,23,3.1860362997292957
 2024,Validation,Recent Points LR,Lando Norris,23,3.0145771779125483
-2024,Validation,Recent Points LR,Nico Hülkenberg,23,2.9899740635745626
+2024,Validation,Recent Points LR,Nico Hülkenberg,23,2.989974063574562
 2024,Validation,Recent Points LR,Liam Lawson,5,2.917448273904364
-2024,Validation,Recent Points LR,Carlos Sainz,22,2.8459899141012905
+2024,Validation,Recent Points LR,Carlos Sainz,22,2.845989914101291
 2024,Validation,Recent Points LR,Esteban Ocon,22,2.7921039746066567
 2024,Validation,Recent Points LR,Max Verstappen,23,2.747846684281224
-2024,Validation,Recent Points LR,Kevin Magnussen,21,2.6865029553086255
+2024,Validation,Recent Points LR,Kevin Magnussen,21,2.686502955308625
 2024,Validation,Recent Points LR,Oscar Piastri,23,2.6132571190519003
 2024,Validation,Recent Points LR,Fernando Alonso,23,2.5337507416372005
-2024,Validation,Recent Points LR,Franco Colapinto,8,2.490647904413579
+2024,Validation,Recent Points LR,Franco Colapinto,8,2.4906479044135796
 2024,Validation,Recent Points LR,Logan Sargeant,13,2.170950020453183
 2024,Validation,Recent Points LR,Daniel Ricciardo,17,2.123383745009574
-2024,Validation,Recent Points LR,Guanyu Zhou,23,2.03193510828707
-2024,Validation,Recent Points LR,Valtteri Bottas,23,1.853442189561558
+2024,Validation,Recent Points LR,Guanyu Zhou,23,2.0319351082870694
+2024,Validation,Recent Points LR,Valtteri Bottas,23,1.8534421895615578
 2024,Validation,Recent Points LR,Oliver Bearman,2,0.772871498465542
 2025,Test,Random Forest,Nico Hülkenberg,23,4.6174139166057095
 2025,Test,Random Forest,Andrea Kimi Antonelli,23,4.5744918345264765

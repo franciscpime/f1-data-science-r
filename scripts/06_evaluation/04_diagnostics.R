@@ -1,5 +1,3 @@
-library(patchwork)
-
 #################################################################
 #             FEATURE CORRELATION AND MULTICOLLINEARITY         #
 # Checks whether some features contain similar information and  #
@@ -80,10 +78,10 @@ linear_models_residuals_2024 <- prediction_errors |>
     ) +
     facet_wrap(~ Model) +
     labs(
-        title = "Residuals vs Predicted Positions",
+        title = "Prediction Errors vs Predicted Positions",
         subtitle = "2024 Validation",
         x = "Predicted Finishing Position",
-        y = "Residual (Actual - Predicted)"
+        y = "Prediction Error (Actual - Predicted)"
     ) +
     theme(
         plot.margin = margin(
@@ -253,7 +251,7 @@ errors_by_result_group_graph <- errors_by_result_group |>
             fill = Model
         )
     ) +
-    geom_col( position = position_dodge(width = 0.8)) +
+    geom_col(position = position_dodge(width = 0.8)) +
     facet_wrap(~ Year, scales = "free_x") +
     labs(
         title = "Mean Absolute Error by Race Result, 2024 Validation vs 2025 Test"
@@ -263,14 +261,17 @@ errors_by_result_group_graph <- errors_by_result_group |>
 
 ggsave(
     "../../plots/errors_by_result_group_graph.png",
-    plot = errors_by_result_group_graph
+    plot = errors_by_result_group_graph,
+    width = 12,
+    height = 6,
+    dpi = 300
 )
 
 
 errors_by_team_graph <- errors_by_team |>
     filter(Year == 2025) |>
     ggplot(
-        aes(x = reorder(Team, MAE), y = MAE, fill = Model, )
+        aes(x = reorder(Team, MAE), y = MAE, fill = Model)
     ) + 
     geom_col(position = position_dodge(width = 0.8)) +
     labs(
@@ -282,7 +283,10 @@ errors_by_team_graph <- errors_by_team |>
 
 ggsave(
     "../../plots/errors_by_team_graph.png",
-    plot = errors_by_team_graph
+    plot = errors_by_team_graph,
+    width = 10,
+    height = 6,
+    dpi = 300
 )
 
 errors_by_driver_graph <- prediction_errors |>
@@ -314,7 +318,10 @@ errors_by_driver_graph <- prediction_errors |>
 
 ggsave(
     "../../plots/errors_by_driver_graph.png",
-    plot = errors_by_driver_graph
+    plot = errors_by_driver_graph,
+    width = 10,
+    height = 6,
+    dpi = 300
 )
 
 errors_by_race_graph <- errors_by_race |>
@@ -338,7 +345,10 @@ errors_by_race_graph <- errors_by_race |>
 
 ggsave(
     "../../plots/errors_by_race_graph.png",
-    plot = errors_by_race_graph
+    plot = errors_by_race_graph,
+    width = 10,
+    height = 6,
+    dpi = 300
 )
 
 final_model_performance_graph <- model_performance |>
@@ -367,5 +377,8 @@ final_model_performance_graph <- model_performance |>
 
 ggsave(
     "../../plots/final_model_performance_graph.png",
-    final_model_performance_graph
+    plot = final_model_performance_graph,
+    width = 10,
+    height = 5,
+    dpi = 300
 )

@@ -1,59 +1,67 @@
-load("../../data/processed/random_forest_results.RData")
-
 #################################################################
 #                  MODEL PERFORMANCE COMPARISON                 #
 # Compares the accuracy of all models using MAE and RMSE,       #
 # with 2024 for validation and 2025 for final testing.          #
 #################################################################
 
-model_performance <- tibble(
-    Year = c(rep(2024L, 9), rep(2025L, 3)),
-    Dataset = c(rep("Validation", 9), rep("Test", 3)),
-    Model = c(
-        "Baseline",
-        "Original LR",
-        "Decision Tree",
-        "Improved LR",
-        "Recent Position LR",
-        "Recent Points LR",
-        "Both Recent Features LR",
-        "Log Recent Points LR",
-        "Random Forest",
-        "Recent Points LR",
-        "Random Forest",
-        "Baseline"
-    ),
-    MAE = c(
-        baseline_mae,
-        linear_regression_mae,
-        decision_tree_mae,
-        improved_linear_model_mae,
-        recent_position_LR_mae,
-        recent_points_LR_mae_2024,
-        both_recent_features_mae,
-        log_recent_points_LR_mae,
-        random_forest_mae,
-        recent_points_LR_mae_2025,
-        random_forest_test_mae,
-        baseline_mae_2025
-    ),
-    RMSE = c(
-        baseline_rmse,
-        linear_regression_rmse,
-        decision_tree_rmse,
-        improved_linear_model_rmse,
-        recent_position_LR_rmse,
-        recent_points_LR_rmse_2024,
-        both_recent_features_rmse,
-        log_recent_points_LR_rmse,
-        random_forest_rmse,
-        recent_points_LR_rmse_2025,
-        random_forest_test_rmse,
-        baseline_rmse_2025
-    )
-) |> group_by(Year) |>
+# Organise validation predictions by model
+validation_predictions <- list(
+    "Baseline" = validation_data$baseline_prediction,
+    "Original LR" = validation_data$predicted_position,
+    "Decision Tree" = validation_data$tree_prediction,
+    "Improved LR" = validation_data$improved_prediction,
+    "Recent Position LR" = validation_data$recent_prediction,
+    "Recent Points LR" = validation_data$recent_points_prediction,
+    "Both Recent Features LR" = validation_data$both_recent_prediction,
+    "Log Recent Points LR" = validation_data$log_recent_points_prediction,
+    "Random Forest" = random_forest_prediction
+)
+
+# Organise final test predictions by model
+test_predictions <- list(
+    "Recent Points LR" = recent_points_test_prediction,
+    "Random Forest" = random_forest_test_prediction,
+    "Baseline" = test_data$baseline_prediction
+)
+
+# Evaluate all models on the validation dataset
+validation_performance <- imap_dfr(
+    validation_predictions,
+    function(predicted, model_name) {
+        calculate_metrics(validation_data$position, predicted) |>
+            mutate(
+                Year = 2024L,
+                Dataset = "Validation",
+                Model = model_name
+            )
+    }
+)
+
+# Evaluate selected models on the test dataset
+test_performance <- imap_dfr(
+    test_predictions,
+    function(predicted, model_name) {
+        calculate_metrics(test_data$position, predicted) |>
+            mutate(
+                Year = 2025L,
+                Dataset = "Test",
+                Model = model_name
+            )
+    }
+)
+
+# Combine evaluation results and calculate baseline improvements
+model_performance <- bind_rows(
+    validation_performance,
+    test_performance
+) |>
+    select(Year, Dataset, Model, MAE, RMSE) |>
+    group_by(Year) |>
     mutate(
-        MAE_Improvement = ((MAE[Model == "Baseline"] - MAE)/MAE[Model == "Baseline"]) * 100
+        MAE_Improvement = (
+            (MAE[Model == "Baseline"] - MAE) /
+                MAE[Model == "Baseline"]
+        ) * 100
     ) |>
     ungroup() |>
     arrange(Year, MAE)
