@@ -23,16 +23,16 @@ random_forest_formula <- position ~ grid + prev_avg_position + recent_avg_points
 # num.trees = 500, mtry = 1, min.node.size = 120
 # Best Random Forest results: MAE = 2.9781, RMSE = 3.9096
 random_forest_model <- ranger(
-    formula=random_forest_formula,
-    data=train_data,
-    num.trees=500,
-    mtry=1,
-    min.node.size=120
+    formula = random_forest_formula,
+    data = train_data,
+    num.trees = 500,
+    mtry = 1,
+    min.node.size = 120
 )
 
 random_forest_prediction <- predict(
-    object=random_forest_model, 
-    data=validation_data
+    object = random_forest_model, 
+    data = validation_data
 )$predictions
 
 random_forest_mae <- mean(
@@ -44,8 +44,8 @@ random_forest_rmse <- sqrt(
 )
 
 random_forest_test_prediction <- predict(
-    object=random_forest_model, 
-    data=test_data
+    object = random_forest_model, 
+    data = test_data
 )$predictions
 
 random_forest_test_mae <- mean(
@@ -54,6 +54,14 @@ random_forest_test_mae <- mean(
 
 random_forest_test_rmse <- sqrt(
     mean((random_forest_test_prediction - test_data$position)^2)
+)
+
+# Validate Random Forest predictions
+stopifnot(
+    length(random_forest_prediction) == nrow(validation_data),
+    length(random_forest_test_prediction) == nrow(test_data),
+    all(is.finite(random_forest_prediction)),
+    all(is.finite(random_forest_test_prediction))
 )
 
 save(

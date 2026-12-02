@@ -2,6 +2,8 @@ library(tidyverse)
 library(rpart)
 load("../../data/processed/model_data.RData")
 
+# Calculate the baseline using the training dataset only
+baseline_position <- mean(train_data$position)
 
 # Predict finishing position using starting grid and
 # historical driver performance
@@ -10,14 +12,16 @@ model <- lm(
     data = train_data
 )
 
+# Ensure reproducible cross-validation results
+set.seed(42)
 
 # Train a regression tree using the same predictors
 # as the original linear regression model
 tree_model <- rpart(
     position ~ grid + prev_avg_position + prev_avg_points,
-    data = train_data
+    data = train_data,
+    method = "anova"
 )
-
 
 # Extend the original model with recent average position
 improved_model <- lm(
@@ -58,7 +62,7 @@ test_data <- test_data |>
     mutate(
         predicted_position = predict(model, newdata = test_data),
         tree_prediction = predict(tree_model, newdata = test_data),
-        baseline_prediction = mean(train_data$position),
+        baseline_prediction = baseline_position,
         improved_prediction = predict(improved_model, newdata = test_data),
         recent_prediction = predict(recent_model, newdata = test_data)
     )
@@ -69,7 +73,7 @@ validation_data <- validation_data |>
     mutate(
         predicted_position = predict(model, newdata = validation_data),
         tree_prediction = predict(tree_model, newdata = validation_data),
-        baseline_prediction = mean(train_data$position),
+        baseline_prediction = baseline_position,
         improved_prediction = predict(improved_model, newdata = validation_data),
         recent_prediction = predict(recent_model, newdata = validation_data),
         recent_points_prediction = predict(
@@ -88,10 +92,23 @@ validation_data <- validation_data |>
 
 recent_points_test_prediction <- predict(
     recent_points_model,
-    newdata=test_data
+    newdata = test_data
 )
 
+# Identify prediction columns in both datasets
+validation_predictions <- validation_data |>
+    select(ends_with("_prediction"), predicted_position)
 
+test_predictions <- test_data |>
+    select(ends_with("_prediction"), predicted_position)
+
+# Validate model predictions
+stopifnot(
+    all(is.finite(as.matrix(validation_predictions))),
+    all(is.finite(as.matrix(test_predictions))),
+    all(is.finite(recent_points_test_prediction)),
+    length(recent_points_test_prediction) == nrow(test_data)
+)
 
 save(
     model,
