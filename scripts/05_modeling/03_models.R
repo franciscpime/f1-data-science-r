@@ -60,7 +60,7 @@ log_recent_points_model <- lm(
 test_data <- test_data |>
     mutate(
         baseline_prediction = baseline_position
-    )cent_prediction = predict(recent_model, newdata = test_data)
+    )
 
 
 # Generate predictions from all seven models
